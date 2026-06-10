@@ -1,0 +1,524 @@
+/* ==========================================
+   CONFIGURACIÓN GENERAL Y FUENTES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background-color: #001a3a; /* Fondo base oscuro */
+    line-height: 1.6;
+}
+
+/* ==========================================
+   NAVBAR PREMIUM
+   ========================================== */
+.navbar {
+    background-color: #002d62; 
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.logo span {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    height: 100%;
+}
+
+.nav-links > li {
+    position: relative;
+    height: 100%;
+}
+
+.nav-links > li > a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.nav-links > li:hover > a {
+    background-color: #004494;
+    color: #ffcc00;
+}
+
+/* SUBMENÚ FLOTANTE BLANCO */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 240px;
+    top: 75px;
+    left: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    animation: fadeIn 0.3s ease;
+}
+
+.dropdown-content a {
+    color: #2d3748;
+    padding: 14px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid #f1f5f9;
+    transition: all 0.2s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: #f8fafc;
+    color: #002d62;
+    padding-left: 25px;
+    border-left: 4px solid #ffcc00;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ==========================================
+   PANTALLA INICIAL (HERO)
+   ========================================== */
+.hero {
+    background-image: url('img/fondo-instituto.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+}
+
+.hero-overlay {
+    background: linear-gradient(rgba(0, 45, 98, 0.75), rgba(0, 20, 50, 0.5));
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.hero-text {
+    text-align: center;
+    color: white;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.linea-amarilla {
+    width: 180px;
+    height: 5px;
+    background-color: #ffcc00;
+    margin: 15px auto 25px;
+    border-radius: 2px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    font-weight: 400;
+    color: #e2e8f0;
+}
+
+.btn-principal {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 45px;
+    background-color: #ffcc00;
+    color: #002d62;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(255, 204, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-principal:hover {
+    background-color: white;
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   CONTENEDOR DE FONDO TECNOLÓGICO LLAMATIVO
+   ========================================== */
+.contenedor-global-info {
+    background: linear-gradient(135deg, #001a3a 0%, #002d62 40%, #004494 80%, #001127 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 0;
+}
+
+.contenedor-global-info::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+        linear-gradient(45deg, rgba(255, 204, 0, 0.02) 25%, transparent 25%, transparent 75%, rgba(255, 204, 0, 0.02) 75%),
+        linear-gradient(-45deg, rgba(255, 204, 0, 0.02) 25%, transparent 25%, transparent 75%, rgba(255, 204, 0, 0.02) 75%);
+    background-size: 40px 40px, 60px 60px, 60px 60px;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.seccion-info {
+    padding: 60px 8%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tarjeta-contenido {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    max-width: 1050px;
+    width: 100%;
+    border-top: 6px solid #002d62;
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.4s ease;
+}
+
+.tarjeta-premium {
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 6px solid #ffcc00;
+}
+
+.bloque-con-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.bloque-con-imagen.inverso {
+    flex-direction: row-reverse;
+}
+
+.texto-seccion {
+    width: 55%;
+}
+
+.texto-seccion h2,
+.texto-seccion-completo h2 {
+    color: #002d62;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.texto-seccion h3,
+.texto-seccion-completo h3 {
+    color: #004494;
+    font-size: 19px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    border-left: 4px solid #ffcc00;
+    padding-left: 10px;
+}
+
+.texto-seccion p,
+.texto-seccion-completo p {
+    font-size: 16px;
+    color: #334155;
+    line-height: 1.7;
+}
+
+.texto-seccion-completo {
+    width: 100%;
+}
+
+.sub-modalidad {
+    margin-top: 15px;
+    padding-left: 15px;
+}
+
+.sub-modalidad h4 {
+    color: #002d62;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.lista-requisitos {
+    list-style: none;
+    margin-top: 10px;
+    padding-left: 5px;
+}
+
+.lista-requisitos li {
+    font-size: 15px;
+    color: #475569;
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.lista-requisitos li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #ffcc00; 
+    font-size: 12px;
+}
+
+.alerta-cronograma {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    padding: 12px 20px;
+    border-left: 4px solid #dc2626;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.imagen-seccion {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+}
+
+.imagen-seccion img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid #ffffff;
+    transition: transform 0.4s ease;
+}
+
+.tarjeta-contenido:hover .imagen-seccion img {
+    transform: scale(1.04);
+}
+
+/* ==========================================
+   SECCION CARRERAS PROFESIONALES
+   ========================================== */
+.seccion-carreras {
+    padding: 100px 8%;
+    background-color: #001127;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 60px;
+    color: #ffffff;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.carrera-item {
+    display: flex;
+    background: white;
+    margin-bottom: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.carrera-item:hover {
+    transform: translateY(-5px);
+}
+
+.carrera-item img {
+    width: 45%;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.carrera-item .info {
+    width: 55%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.carrera-item h3 {
+    color: #002d62;
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.carrera-item p {
+    color: #4a5568;
+    font-size: 16px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+    .bloque-con-imagen, 
+    .bloque-con-imagen.inverso {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .texto-seccion, .imagen-seccion, .carrera-item img, .carrera-item .info {
+        width: 100%;
+    }
+    .carrera-item { flex-direction: column; }
+    .seccion-info { padding: 40px 4%; }
+    .tarjeta-contenido { padding: 30px; }
+    .hero-text h1 { font-size: 36px; }
+}
+ 
+        /* ESTILOS ESENCIALES PARA QUE LA IMAGEN SE VEA PERFECTA Y EL CARRUSEL SE MUEVA */
+        .hero {
+            position: relative;
+            width: 100%;
+            /* Ajuste para que se vea más vertical y se adapte a la imagen del edificio */
+            height: auto; 
+            min-height: 100vh; /* Ocupa al menos toda la altura de la pantalla */
+            overflow: hidden; /* Oculta las imágenes que están fuera de la vista */
+            display: flex;
+            align-items: center; /* Centra el contenido verticalmente */
+        }
+
+        .slider {
+            display: flex;
+            width: 300%; /* 300% porque son 3 imágenes (100% cada una) */
+            height: 100%;
+            transition: transform 0.8s ease-in-out; /* Velocidad y suavidad del movimiento */
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            background-size: cover; /* Escala para cubrir sin deformar */
+            background-position: center; /* Centra el encuadre */
+            background-repeat: no-repeat;
+        }
+
+        /* Capa oscura encima para que el texto resalte */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Un poco menos oscura */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            z-index: 2; 
+        }
+
+        /* Ajustes de tamaño para el texto, para que sea menos intrusivo */
+        .hero-text {
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem; /* Un poco más pequeño */
+            margin-bottom: 5px;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .linea-amarilla {
+            width: 80px;
+            height: 4px;
+            background-color: #ffd700;
+            margin: 5px auto 10px auto;
+        }
+
+        .btn-principal {
+            font-size: 0.9rem;
+            padding: 8px 16px;
+        }
+       
+        /* ============================================================
+           ESTILOS OBLIGATORIOS PARA QUE EL CARRUSEL FUNCIONE Y SE MUEVA
+           ============================================================ */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh; /* Altura fija a pantalla completa */
+            overflow: hidden; /* Esconde las imágenes que están en la fila esperando su turno */
+        }
+
+        .slider {
+            display: flex;
+            width: 300%; /* 300% porque son 3 imágenes alineadas horizontalmente */
+            height: 100%;
+            transition: transform 0.8s ease-in-out; /* Controla la suavidad del desplazamiento */
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            background-size: cover; /* Clave: Escala la imagen proporcionalmente sin deformarla */
+            background-position: center center; /* Centra el encuadre de la fotografía */
+            background-repeat: no-repeat;
+        }
+
+        /* Capa oscura translúcida para que el texto blanco sea legible */
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.45); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            z-index: 10; 
+        }
+
+        .hero-text {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+   
